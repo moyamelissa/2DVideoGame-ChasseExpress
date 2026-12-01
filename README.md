@@ -14,6 +14,11 @@ Your Sheltie doesn’t hunt, but he is your ally: **click on the dog to make him
 
 This game is a personal and modern reinterpretation inspired by the legendary **Duck Hunt**, which marked an entire generation of players.
 
+## ▶️ Play in your browser
+
+No installation needed: **[play Chasse Express online](https://moyamelissa.github.io/2DVideoGame-ChasseExpress/)**.
+Click the page once to start (browsers need a click before they allow sound).
+
 ## Features
 
 - Three difficulty levels (Easy, Medium, Hard)

@@ -13,6 +13,11 @@ Votre Sheltie ne chasse pas, mais il est votre allié : **cliquez sur le chien p
 
 Ce jeu est une réinterprétation moderne et personelle, inspirée du légendaire **Duck Hunt**, qui a marqué toute une génération de joueurs.
 
+## ▶️ Jouer dans le navigateur
+
+Aucune installation requise : **[jouez à Chasse Express en ligne](https://moyamelissa.github.io/2DVideoGame-ChasseExpress/)**.
+Cliquez une fois sur la page pour démarrer (les navigateurs exigent un clic avant de permettre le son).
+
 ## Fonctionnalités
 
 - Trois niveaux de difficulté (Facile, Moyen, Difficile)

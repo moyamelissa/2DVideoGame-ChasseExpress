@@ -17,6 +17,10 @@ except ImportError:
     import sys
     sys.exit(1)
 import sys
+import asyncio
+
+# Vrai quand le jeu tourne dans un navigateur (version web générée par pygbag)
+EST_WEB = sys.platform == "emscripten"
 
 # --- Imports des modules du projet ---
 from entities import Magpie, Dog
@@ -40,9 +44,11 @@ from utils import (
 # ========================================
 # Fonction principale du jeu
 # ========================================
-def main():
+async def main():
     """
     Point d'entrée principal du jeu Chasse Express.
+    La fonction est asynchrone pour que la version web puisse rendre la main
+    au navigateur à chaque image (await asyncio.sleep(0)).
     - Initialise Pygame et les ressources audio/visuelles.
     - Affiche le menu principal et gère la sélection de la difficulté.
     - Lance la boucle de jeu principale pour chaque partie.
@@ -126,6 +132,8 @@ def main():
     # Boucle principale du jeu
     # ========================================
     while running:
+        # Rend la main au navigateur (sans effet sur la version bureau)
+        await asyncio.sleep(0)
         # ----------------------------------------
         # Affichage du menu principal
         # ----------------------------------------
@@ -230,6 +238,7 @@ def main():
             frozen_time_left = None
 
             while running_round:
+                await asyncio.sleep(0)
                 try:
                     # --- Affichage des éléments graphiques principaux ---
                     dessiner_fond(screen, background_img)
@@ -337,4 +346,6 @@ def main():
     # Fin du jeu
     # ========================================
     pygame.quit()
-    sys.exit()
+    # Dans un navigateur, il n'y a pas de fenêtre à fermer : on quitte seulement sur bureau
+    if not EST_WEB:
+        sys.exit()
