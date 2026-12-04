@@ -4,7 +4,7 @@ Ce dossier contient les tests unitaires automatisés pour le jeu Chasse Express.
 
 ## Exécution des tests
 
-1. Ouvrez un terminal dans le dossier `Chasse Express/Chasse Express`.
+1. Ouvrez un terminal dans le dossier `game`.
 2. Activez votre environnement virtuel si besoin :
    ```bash
    # Windows

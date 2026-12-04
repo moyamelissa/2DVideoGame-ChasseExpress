@@ -1,4 +1,6 @@
-[![CI](https://github.com/moyamelissa/Chasse_Express/actions/workflows/python-app.yml/badge.svg)](https://github.com/moyamelissa/Chasse_Express/actions)
+[![CI](https://github.com/moyamelissa/2DVideoGame-ChasseExpress/actions/workflows/python-app.yml/badge.svg)](https://github.com/moyamelissa/2DVideoGame-ChasseExpress/actions)
+
+[🇬🇧 Read the documentation in English](../README.md)
 
 # Chasse Express
 
@@ -34,7 +36,7 @@ La version web (`web/`, canvas HTML5 + JavaScript) est un portage du jeu Python,
 
 2. **Naviguez vers le dossier du jeu** :
    ```bash
-   cd "Chasse Express"
+   cd game
    ```
 
 3. **Créez un environnement virtuel** (recommandé) :
@@ -65,7 +67,7 @@ La version web (`web/`, canvas HTML5 + JavaScript) est un portage du jeu Python,
 
 3. **Naviguez vers le dossier du jeu** :
    ```bash
-   cd "Chasse Express"
+   cd game
    ```
 
 4. **Créez un environnement virtuel** (recommandé) :
@@ -95,7 +97,7 @@ La version web (`web/`, canvas HTML5 + JavaScript) est un portage du jeu Python,
 
 Reardez la vidéo complète de démonstration ici : https://youtu.be/i9o2AGhtbnA
 
-![Aperçu du jeu](Game_Preview.png)
+![Aperçu du jeu](images/game-preview.png)
 
 ## Crédits
 
@@ -120,4 +122,4 @@ Reardez la vidéo complète de démonstration ici : https://youtu.be/i9o2AGhtbnA
 
 ## Licence
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus d’informations.
+Ce projet est sous licence MIT. Voir le fichier [LICENSE](../LICENSE) pour plus d’informations.
