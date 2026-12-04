@@ -41,8 +41,8 @@ DIFFICULTY_SETTINGS = {
 import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SHELTIE_IMG_PATH = os.path.join(BASE_DIR, "assets", "images", "sheltie.png")
-BARKING_SOUND_PATH = os.path.join(BASE_DIR, "assets", "audio", "barking.mp3")
-AMBIANCE_MUSIC_PATH = os.path.join(BASE_DIR, "assets", "audio", "ambiance.mp3")
+BARKING_SOUND_PATH = os.path.join(BASE_DIR, "assets", "audio", "barking.ogg")
+AMBIANCE_MUSIC_PATH = os.path.join(BASE_DIR, "assets", "audio", "ambiance.ogg")
 TREE_IMG_PATH = os.path.join(BASE_DIR, "assets", "images", "tree.png")
 BACKGROUND_IMG_PATH = os.path.join(BASE_DIR, "assets", "images", "background.jpg")
 BIRD_IMG_PATH = os.path.join(BASE_DIR, "assets", "images", "bird.png")

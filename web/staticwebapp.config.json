@@ -1,0 +1,14 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  },
+  "routes": [
+    { "route": "/assets/*", "headers": { "Cache-Control": "public, max-age=604800" } },
+    { "route": "/*.js", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/*.css", "headers": { "Cache-Control": "no-cache" } }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/index.html" }
+  }
+}

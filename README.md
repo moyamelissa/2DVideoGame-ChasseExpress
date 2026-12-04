@@ -14,6 +14,11 @@ Your Sheltie doesn’t hunt, but he is your ally: **click on the dog to make him
 
 This game is a personal and modern reinterpretation inspired by the legendary **Duck Hunt**, which marked an entire generation of players.
 
+## ▶️ Play in your browser
+
+No installation needed: **[play Chasse Express online](https://red-grass-074abe610.3.azurestaticapps.net)**, on a computer or a phone, in English or French.
+The web version (`web/`, HTML5 canvas + JavaScript) is a port of the Python game, hosted on **Azure Static Web Apps** and deployed by GitHub Actions on every push.
+
 ## Features
 
 - Three difficulty levels (Easy, Medium, Hard)

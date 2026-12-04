@@ -13,6 +13,11 @@ Votre Sheltie ne chasse pas, mais il est votre allié : **cliquez sur le chien p
 
 Ce jeu est une réinterprétation moderne et personelle, inspirée du légendaire **Duck Hunt**, qui a marqué toute une génération de joueurs.
 
+## ▶️ Jouer dans le navigateur
+
+Aucune installation requise : **[jouez à Chasse Express en ligne](https://red-grass-074abe610.3.azurestaticapps.net)**, sur ordinateur ou téléphone, en français ou en anglais.
+La version web (`web/`, canvas HTML5 + JavaScript) est un portage du jeu Python, hébergée sur **Azure Static Web Apps** et déployée par GitHub Actions à chaque push.
+
 ## Fonctionnalités
 
 - Trois niveaux de difficulté (Facile, Moyen, Difficile)

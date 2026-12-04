@@ -17,6 +17,10 @@ except ImportError:
     import sys
     sys.exit(1)
 import sys
+import asyncio
+
+# Vrai quand le jeu tourne dans un navigateur (version web générée par pygbag)
+EST_WEB = sys.platform == "emscripten"
 
 # --- Imports des modules du projet ---
 from entities import Magpie, Dog
@@ -40,9 +44,11 @@ from utils import (
 # ========================================
 # Fonction principale du jeu
 # ========================================
-def main():
+async def main():
     """
     Point d'entrée principal du jeu Chasse Express.
+    La fonction est asynchrone pour que la version web puisse rendre la main
+    au navigateur à chaque image (await asyncio.sleep(0)).
     - Initialise Pygame et les ressources audio/visuelles.
     - Affiche le menu principal et gère la sélection de la difficulté.
     - Lance la boucle de jeu principale pour chaque partie.
@@ -53,10 +59,15 @@ def main():
     # ========================================
     try:
         pygame.init()
-        pygame.mixer.init()
     except Exception as e:
         print(f"Erreur lors de l'initialisation de Pygame : {e}")
         sys.exit(1)
+
+    # Le son est optionnel : un navigateur peut le bloquer sans empêcher le jeu
+    try:
+        pygame.mixer.init()
+    except Exception as e:
+        print(f"Audio indisponible, le jeu continue sans son : {e}")
 
     # ========================================
     # Création de la fenêtre principale
@@ -117,7 +128,14 @@ def main():
     # ========================================
     pygame.mouse.set_visible(True)
     clock = pygame.time.Clock()
+    # Polices créées une seule fois : SysFont est lent, surtout dans un navigateur
     title_font = pygame.font.SysFont("Montserrat", 96)
+    btn_font = pygame.font.SysFont("Montserrat", 44)
+    instruct_font = pygame.font.SysFont(None, 36)
+    stat_font = pygame.font.SysFont("Consolas", 28)
+    label_font = pygame.font.SysFont("Montserrat", 28)
+    over_font = pygame.font.SysFont(None, 64, bold=True)
+    sub_font = pygame.font.SysFont(None, 36)
     menu = True
     difficulty = None
     running = True
@@ -126,6 +144,8 @@ def main():
     # Boucle principale du jeu
     # ========================================
     while running:
+        # Rend la main au navigateur (sans effet sur la version bureau)
+        await asyncio.sleep(0)
         # ----------------------------------------
         # Affichage du menu principal
         # ----------------------------------------
@@ -165,7 +185,6 @@ def main():
                     dessiner_texte_avec_contour(screen, ch, title_font, (x, title_y), color_steps[i])
                     x += title_font.size(ch)[0]
                 # --- Boutons de sélection de difficulté ---
-                btn_font = pygame.font.SysFont("Montserrat", 44)
                 btns = [
                     (pygame.Rect(WIDTH//2-120, 200, 240, 60), "Facile", (120, 220, 120)),
                     (pygame.Rect(WIDTH//2-120, 280, 240, 60), "Moyen", (220, 200, 80)),
@@ -230,6 +249,7 @@ def main():
             frozen_time_left = None
 
             while running_round:
+                await asyncio.sleep(0)
                 try:
                     # --- Affichage des éléments graphiques principaux ---
                     dessiner_fond(screen, background_img)
@@ -238,7 +258,6 @@ def main():
                     # --- Affichage du chien et gestion du saut ---
                     if not dog.jump_started:
                         screen.blit(sheltie_img, (dog.x, dog.y))
-                        instruct_font = pygame.font.SysFont(None, 36)
                         instruct = instruct_font.render("Cliquez sur le chien pour commencer !", True, (255,255,255))
                         screen.blit(instruct, (WIDTH//2 - instruct.get_width()//2, HEIGHT//2))
                     elif dog.jumping:
@@ -267,8 +286,6 @@ def main():
                         else:
                             elapsed = (pygame.time.get_ticks() - timer_start) // 1000 if timer_start else 0
                             time_left = max(0, round_time - elapsed)
-                        stat_font = pygame.font.SysFont("Consolas", 28)
-                        label_font = pygame.font.SysFont("Montserrat", 28)
                         dessiner_panneau_etat(
                             screen, 10, 10, label, score, goal, ammo, time_left,
                             bird_icon, ammo_icon, timer_icon,
@@ -290,11 +307,9 @@ def main():
                                 timer_frozen = True
                     # --- Affichage du message de fin de partie ---
                     if game_over:
-                        over_font = pygame.font.SysFont(None, 64, bold=True)
                         msg = "Bravo ! Vous avez gagné !" if win else "Partie terminée !"
                         over_text = over_font.render(msg, True, (255, 255, 255))
                         screen.blit(over_text, (WIDTH//2 - over_text.get_width()//2, HEIGHT//2 - 40))
-                        sub_font = pygame.font.SysFont(None, 36)
                         sub_text = sub_font.render("Cliquez pour revenir au menu principal", True, (255, 255, 255))
                         screen.blit(sub_text, (WIDTH//2 - sub_text.get_width()//2, HEIGHT//2 + 30))
                     # --- Gestion des événements de la partie ---
@@ -337,4 +352,6 @@ def main():
     # Fin du jeu
     # ========================================
     pygame.quit()
-    sys.exit()
+    # Dans un navigateur, il n'y a pas de fenêtre à fermer : on quitte seulement sur bureau
+    if not EST_WEB:
+        sys.exit()

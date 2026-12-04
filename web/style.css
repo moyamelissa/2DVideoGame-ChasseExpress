@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1f3b2d;
+  color: #e8efe9;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+#stage {
+  position: relative;
+  /* Keep the 4:3 game ratio and fit the screen */
+  width: min(100%, calc((100dvh - 64px) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;          /* taps are game input, not scroll/zoom */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #2c5a41;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+#rotate-hint {
+  display: none;
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #rotate-hint { display: block; }
+}
+
+/* Phones in landscape: give the game almost the whole screen */
+@media (max-height: 500px) {
+  main { padding: 4px; }
+  #stage { width: min(100%, calc((100dvh - 30px) * 4 / 3)); border-radius: 8px; }
+  footer { padding: 2px 8px 6px; font-size: 0.7rem; }
+}
+
+footer {
+  padding: 8px 12px 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+footer a { color: #9fe0b5; }

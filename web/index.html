@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chasse Express – jeu 2D</title>
+  <meta name="description" content="Chasse Express : un chasseur et son Sheltie attrapent des pies contre la montre. Jouable dans le navigateur, sur ordinateur et téléphone.">
+  <meta property="og:title" content="Chasse Express / Express Hunting – jeu 2D · 2D game">
+  <meta property="og:description" content="Un chasseur et son Sheltie attrapent des pies contre la montre. · A hunter and his Sheltie catch magpies against the clock. Click and play!">
+  <meta property="og:image" content="https://red-grass-074abe610.3.azurestaticapps.net/assets/og-preview.jpg">
+  <meta property="og:url" content="https://red-grass-074abe610.3.azurestaticapps.net/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3b2d">
+  <link rel="icon" href="assets/bird.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div id="stage">
+      <canvas id="game" width="800" height="600" aria-label="Chasse Express"></canvas>
+      <div id="loading">Chargement…</div>
+    </div>
+    <p id="rotate-hint">Tournez votre téléphone pour un plus grand écran ↻</p>
+  </main>
+  <footer>
+    <span id="footer-text">Chasse Express · Python &amp; Pygame, version web en JavaScript · </span>
+    <a id="footer-link" href="https://github.com/moyamelissa/2DVideoGame-ChasseExpress" target="_blank" rel="noopener">Code source sur GitHub</a>
+    · Melissa Moya
+  </footer>
+  <script src="game.js"></script>
+</body>
+</html>
